@@ -1,0 +1,15 @@
+from product import Product
+
+class Cart(Product):
+    def __init__(self):
+        self.cart_items = []
+        
+    def add_items(self,product):
+        self.cart_items.append(product)
+    
+    def total_cart_price(self):
+        return sum(product.price for product in self.cart_items)
+    
+    def display_cart_items(self):
+        for product in self.cart_items:
+            print (f"Product: {product.name}, Price: {product.price}$")
